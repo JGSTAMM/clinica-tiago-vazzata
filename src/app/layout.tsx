@@ -70,17 +70,11 @@ export const metadata: Metadata = {
     description: SITE_METADATA.description,
     images: [
       {
-        url: '/images/og-cover.jpg',
+        url: `${SITE_URL}/images/og-cover.jpg?v=2`,
+        secureUrl: `${SITE_URL}/images/og-cover.jpg?v=2`,
         width: 1200,
         height: 630,
         alt: 'Clínica Tiago Vazzata - Implantes, Próteses, Facetas e Reabilitação Oral em Passo de Torres/SC',
-        type: 'image/jpeg',
-      },
-      {
-        url: '/images/og-square.jpg',
-        width: 600,
-        height: 600,
-        alt: 'Clínica Tiago Vazzata - CRO/SC 9675 e EPAO 5335',
         type: 'image/jpeg',
       },
     ],
@@ -89,7 +83,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: SITE_METADATA.title,
     description: SITE_METADATA.description,
-    images: ['/images/og-cover.jpg'],
+    images: [`${SITE_URL}/images/og-cover.jpg?v=2`],
     creator: '@clinicadr.tiagovazzata',
   },
   icons: {

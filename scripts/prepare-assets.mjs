@@ -85,6 +85,7 @@ const ogSvgOverlay = Buffer.from(`
   <rect width="1200" height="630" fill="url(#bg)" />
   <rect x="0" y="0" width="1200" height="630" fill="black" opacity="0.14" />
   <rect x="24" y="24" width="1152" height="582" rx="20" fill="none" stroke="url(#gold)" stroke-width="2" opacity="0.45" />
+  <rect x="712" y="96" width="428" height="438" rx="8" fill="none" stroke="#C5A059" stroke-width="3" opacity="0.7" />
 
   <g transform="translate(64, 82)">
     <rect x="0" y="0" width="310" height="38" rx="19" fill="#C5A059" fill-opacity="0.2" stroke="#C5A059" stroke-width="1.5" />
@@ -108,10 +109,10 @@ const ogSvgOverlay = Buffer.from(`
 </svg>
 `)
 
-// Extract portrait from dr-tiago-retrato.jpg (571x823) staying strictly within bounds
+// Extract portrait from dr-tiago-retrato.jpg (571x823) staying above the Instagram text overlay
 const doctorPortraitBuffer = await sharp(tiagoRetratoPath)
-  .extract({ left: 55, top: 75, width: 460, height: 500 })
-  .resize(440, 550, { fit: 'cover' })
+  .extract({ left: 75, top: 65, width: 420, height: 430 })
+  .resize(420, 430, { fit: 'cover' })
   .toBuffer()
 
 const ogCoverDest = path.join(imagesDir, 'og-cover.jpg')
@@ -119,11 +120,11 @@ await sharp(ogSvgOverlay)
   .composite([
     {
       input: doctorPortraitBuffer,
-      top: 40,
-      left: 710,
+      top: 100,
+      left: 716,
     },
   ])
-  .jpeg({ quality: 85, progressive: true })
+  .jpeg({ quality: 86, progressive: false })
   .toFile(ogCoverDest)
 
 const ogCoverStat = fs.statSync(ogCoverDest)
@@ -166,7 +167,7 @@ await sharp(ogSquareSvg)
       left: 160,
     },
   ])
-  .jpeg({ quality: 84, progressive: true })
+  .jpeg({ quality: 85, progressive: false })
   .toFile(ogSquareDest)
 
 const ogSquareStat = fs.statSync(ogSquareDest)

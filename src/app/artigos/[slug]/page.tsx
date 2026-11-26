@@ -64,7 +64,8 @@ export async function generateMetadata({ params }: ArticlePageProps): Promise<Me
       authors: [SITE_METADATA.name],
       images: [
         {
-          url: '/images/og-cover.jpg',
+          url: `${SITE_URL}/images/og-cover.jpg?v=2`,
+          secureUrl: `${SITE_URL}/images/og-cover.jpg?v=2`,
           width: 1200,
           height: 630,
           alt: article.title,
@@ -76,7 +77,7 @@ export async function generateMetadata({ params }: ArticlePageProps): Promise<Me
       card: 'summary_large_image',
       title: article.title,
       description: article.description,
-      images: ['/images/og-cover.jpg'],
+      images: [`${SITE_URL}/images/og-cover.jpg?v=2`],
     },
   }
 }

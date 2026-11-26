@@ -28,17 +28,11 @@ export const metadata: Metadata = {
     description: LINKS_PAGE_METADATA.description,
     images: [
       {
-        url: '/images/og-cover.jpg',
+        url: `${SITE_URL}/images/og-cover.jpg?v=2`,
+        secureUrl: `${SITE_URL}/images/og-cover.jpg?v=2`,
         width: 1200,
         height: 630,
         alt: 'Links Rápidos - Clínica Tiago Vazzata - EPAO 5335 e CRO/SC 9675',
-        type: 'image/jpeg',
-      },
-      {
-        url: '/images/og-square.jpg',
-        width: 600,
-        height: 600,
-        alt: 'Clínica Tiago Vazzata - Links e Agendamento',
         type: 'image/jpeg',
       },
     ],
@@ -47,7 +41,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: LINKS_PAGE_METADATA.title,
     description: LINKS_PAGE_METADATA.description,
-    images: ['/images/og-cover.jpg'],
+    images: [`${SITE_URL}/images/og-cover.jpg?v=2`],
     creator: '@clinicadr.tiagovazzata',
   },
 }
