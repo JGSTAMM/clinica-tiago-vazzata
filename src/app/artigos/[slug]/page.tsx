@@ -8,7 +8,6 @@ import {
   Calendar,
   Clock,
   CheckCircle2,
-  Share2,
   Sparkles,
   ArrowRight,
   MessageCircle,
@@ -32,8 +31,9 @@ export async function generateMetadata({ params }: ArticlePageProps): Promise<Me
 
   if (!article) {
     return {
-      title: 'Artigo Não Encontrado | Dra. Daiane Medeiros',
-      description: 'Artigo não encontrado no consultório odontológico da Dra. Daiane Medeiros em Passo de Torres/SC.',
+      title: 'Artigo Não Encontrado | Clínica Tiago Vazzata',
+      description:
+        'Artigo não encontrado na Clínica Tiago Vazzata em Passo de Torres/SC.',
     }
   }
 
@@ -58,7 +58,7 @@ export async function generateMetadata({ params }: ArticlePageProps): Promise<Me
       url: articleUrl,
       title: article.title,
       description: article.description,
-      siteName: 'Dra. Daiane Medeiros Odontologia',
+      siteName: 'Clínica Tiago Vazzata Odontologia',
       publishedTime: article.datePublished,
       modifiedTime: article.dateModified,
       authors: [SITE_METADATA.name],
@@ -107,11 +107,11 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
               className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-espresso-900 hover:text-bordo transition-colors"
             >
               <ArrowLeft className="w-4 h-4 text-dourado" />
-              <span>Voltar ao Início / Bio</span>
+              <span>Voltar ao Início</span>
             </Link>
 
             <span className="text-xs font-semibold text-dourado-deep uppercase tracking-wider">
-              {SITE_METADATA.cro}
+              {SITE_METADATA.epao} • {SITE_METADATA.cro}
             </span>
           </div>
         </nav>
@@ -142,8 +142,8 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
           <div className="mt-6 flex items-center gap-3.5 pt-4 border-t border-champagne-200">
             <div className="w-12 h-12 rounded-full overflow-hidden border border-dourado/40 shadow-sm relative shrink-0">
               <Image
-                src="/images/dra-daiane-avatar.jpg"
-                alt="Dra. Daiane Medeiros Torres"
+                src="/images/dr-tiago-avatar.jpg"
+                alt="Dr. Tiago B. Vazzata - Cirurgião-Dentista CRO/SC 9675"
                 fill
                 className="object-cover"
               />
@@ -153,7 +153,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
                 {SITE_METADATA.name}
               </span>
               <span className="text-xs text-espresso-700 font-medium">
-                {SITE_METADATA.cro} • Passo de Torres/SC &amp; Torres/RS
+                {SITE_METADATA.cro} • {SITE_METADATA.epao} • Passo de Torres/SC &amp; Torres/RS
               </span>
             </div>
           </div>
@@ -190,16 +190,16 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
 
         {/* Contextual WhatsApp Booking Banner */}
         <section className="max-w-4xl mx-auto px-4 sm:px-6 mt-12">
-          <div className="p-8 rounded-3xl bg-gradient-to-br from-espresso-900 via-espresso-850 to-bordo text-white shadow-xl relative overflow-hidden">
+          <div className="p-8 rounded-3xl bg-gradient-to-br from-espresso-900 via-espresso-800 to-bordo text-white shadow-xl relative overflow-hidden">
             <div className="relative z-10 max-w-xl">
               <span className="text-xs font-bold uppercase tracking-wider text-dourado-light">
-                Agendamento Confortável
+                Atendimento Sem Pressa
               </span>
               <h2 className="text-2xl sm:text-3xl font-serif font-bold text-white mt-1">
                 Ficou com alguma dúvida sobre este tratamento?
               </h2>
               <p className="mt-2 text-xs sm:text-sm text-champagne-200 leading-relaxed">
-                Envie uma mensagem pelo WhatsApp da Dra. Daiane Medeiros. Atendimento acolhedor na Rua Nereu Ramos, 179 - Sala 01, Centro de Passo de Torres/SC.
+                Converse pelo WhatsApp da Clínica Tiago Vazzata ({SITE_METADATA.phoneDisplay}). Estamos na {SITE_METADATA.address.street} - Centro, Passo de Torres/SC.
               </p>
 
               <div className="mt-6 flex flex-wrap gap-3">
@@ -209,8 +209,8 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
                   rel="noopener noreferrer"
                   className="py-3 px-6 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-espresso-950 font-bold text-xs sm:text-sm shadow-md transition-all flex items-center gap-2"
                 >
-                  <MessageCircle className="w-4 h-4 fill-espresso-950" />
-                  <span>Agendar Consulta no WhatsApp</span>
+                  <MessageCircle className="w-4 h-4 fill-espresso-950/20" />
+                  <span>Agendar Avaliação no WhatsApp</span>
                 </a>
 
                 <Link
@@ -227,7 +227,9 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
 
         {/* Article Footer with Pixirica Signature */}
         <footer className="max-w-4xl mx-auto px-4 sm:px-6 mt-16 pt-8 border-t border-champagne-200 text-center text-xs text-espresso-700">
-          <p>© {new Date().getFullYear()} Dra. Daiane Medeiros Torres ({SITE_METADATA.cro}).</p>
+          <p>
+            © {new Date().getFullYear()} Clínica Tiago Vazzata ({SITE_METADATA.epao} • RT: {SITE_METADATA.name} — {SITE_METADATA.cro}).
+          </p>
           <p className="mt-1 font-medium text-espresso-900">
             Desenvolvido com excelência por{' '}
             <a

@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'pt_BR',
     url: `${SITE_URL}${LINKS_PAGE_METADATA.canonical}`,
-    siteName: 'Dra. Daiane Medeiros Odontologia',
+    siteName: 'Clínica Tiago Vazzata Odontologia',
     title: LINKS_PAGE_METADATA.title,
     description: LINKS_PAGE_METADATA.description,
     images: [
@@ -31,14 +31,14 @@ export const metadata: Metadata = {
         url: '/images/og-cover.jpg',
         width: 1200,
         height: 630,
-        alt: 'Links Rápidos - Dra. Daiane Medeiros Torres - CRO/SC 24960',
+        alt: 'Links Rápidos - Clínica Tiago Vazzata - EPAO 5335 e CRO/SC 9675',
         type: 'image/jpeg',
       },
       {
         url: '/images/og-square.jpg',
         width: 600,
         height: 600,
-        alt: 'Dra. Daiane Medeiros - Links e Agendamento',
+        alt: 'Clínica Tiago Vazzata - Links e Agendamento',
         type: 'image/jpeg',
       },
     ],
@@ -48,7 +48,7 @@ export const metadata: Metadata = {
     title: LINKS_PAGE_METADATA.title,
     description: LINKS_PAGE_METADATA.description,
     images: ['/images/og-cover.jpg'],
-    creator: '@dra_daiane_medeiros',
+    creator: '@clinicadr.tiagovazzata',
   },
 }
 
@@ -62,6 +62,7 @@ export default function LinksPage() {
     mainEntity: {
       '@type': 'Dentist',
       name: SITE_METADATA.clinicName,
+      identifier: SITE_METADATA.epao,
       telephone: SITE_METADATA.phone,
       hasMap: SITE_METADATA.googleMapsUrl,
       sameAs: [SITE_METADATA.instagram, SITE_METADATA.googleMapsUrl],
@@ -86,16 +87,13 @@ export default function LinksPage() {
       />
 
       <div className="relative min-h-screen flex flex-col justify-between bg-champagne-50 text-espresso-900 overflow-x-hidden">
-        {/* Ambient Dotted Pattern */}
         <div
           aria-hidden="true"
           className="pointer-events-none fixed inset-0 z-0 opacity-35 bg-[radial-gradient(#C5A059_1px,transparent_1px)] [background-size:24px_24px]"
         />
 
-        {/* Interactive 3D Anatomical Molar Tooth Background */}
         <DentalScene3D variant="links" />
 
-        {/* Subtle Top Bar */}
         <header className="relative z-10 w-full py-3 px-4">
           <div className="max-w-xl mx-auto flex items-center justify-between">
             <Link
@@ -112,12 +110,10 @@ export default function LinksPage() {
           </div>
         </header>
 
-        {/* Main Linktree Content */}
         <main className="relative z-10 flex-1 flex items-center justify-center px-4 py-6 sm:py-10">
           <BioLinkHub />
         </main>
 
-        {/* Compact Footer with Address & Mandatory Pixirica Signature */}
         <footer className="relative z-10 w-full py-6 px-4 border-t border-dourado/20 bg-white/70 backdrop-blur-md">
           <div className="max-w-xl mx-auto text-center space-y-2">
             <p className="text-xs text-espresso-800 font-medium flex items-center justify-center gap-1.5">
@@ -125,7 +121,7 @@ export default function LinksPage() {
               <span>{SITE_METADATA.address.fullFormatted}</span>
             </p>
             <p className="text-[11px] text-espresso-700">
-              © {new Date().getFullYear()} {SITE_METADATA.name} ({SITE_METADATA.cro})
+              © {new Date().getFullYear()} Clínica Tiago Vazzata ({SITE_METADATA.epao} • RT: {SITE_METADATA.name} — {SITE_METADATA.cro})
             </p>
             <p className="text-xs font-medium text-espresso-900">
               Desenvolvido com excelência por{' '}

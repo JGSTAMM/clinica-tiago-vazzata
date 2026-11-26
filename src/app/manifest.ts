@@ -3,8 +3,8 @@ import { SITE_METADATA } from '@/lib/site-data'
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'Dra. Daiane Medeiros - Odontologia',
-    short_name: 'Dra. Daiane',
+    name: 'Clínica Tiago Vazzata - Odontologia',
+    short_name: 'Dr. Tiago Vazzata',
     description: SITE_METADATA.description,
     start_url: '/',
     display: 'standalone',
